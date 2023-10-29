@@ -26,13 +26,13 @@ net start mysql
 ```
 ## 5.进入mysql 修改密码(这是必须是第一步) 
 ```mysql
+# mysql -u root -pxx
 alter user root@'localhost' identified by 'By96o122'; 
 set global validate_password.length = 6;
 set global validate_password.policy = 0;
 update mysql.user set host = '%' where user = 'root';
+# 失败就重进一下
 alter user root@'%' identified by 'By96o122';
-# 如果需要修改加密插件
-alter user root@'%' identified with mysql_native_password by 'By96o122';
 # 新建用户
 create user 'username'@'host' identified by 'password';
 ```
@@ -229,10 +229,10 @@ ll /usr/lib64/libtinfo.so.5.9
 port=3306
 
 # 设置mysql的安装目录
-basedir=D:\\Mysoft\\MySQL-8.0.11   # 切记此处一定要用双斜杠\\，单斜杠我这里会出错，不过看别人的教程，有的是单斜杠。自己尝试吧
+basedir=C:\\Software\\mysql-9.7.1   # 切记此处一定要用双斜杠\\，单斜杠我这里会出错，不过看别人的教程，有的是单斜杠。自己尝试吧
 
 # 设置mysql数据库的数据的存放目录
-datadir=D:\\Mysoft\\MySQL-8.0.11\\data   # 此处同上
+datadir=C:\\Software\\mysql-9.7.1\\data   # 此处同上
 
 # 允许最大连接数
 max_connections=200
@@ -257,16 +257,12 @@ binlog-format = row
 
 # 服务端使用的字符集默认为utf8mb4
 # 设置为 False, 在客户端字符集和服务端字符集不同的时候将拒绝连接到服务端执行任何操作
-character-set-client-handshake = FALSE  
 character-set-server = utf8mb4  
 collation-server = utf8mb4_unicode_ci  
 init_connect='SET NAMES utf8mb4'
 
 # 创建新表时将使用的默认存储引擎
 default-storage-engine=INNODB
-
-# 默认使用“mysql_native_password”插件认证
-default_authentication_plugin=mysql_native_password
 
 # [Err] 1055 Group by警告
 sql_mode='STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'
@@ -283,7 +279,7 @@ innodb_file_per_table=1
 
 # 自动清除 binlog 日志,单位:天
 # 或执行sql: purge master logs before date_sub(now(), interval 1 day);
-expire_logs_days=1
+# mysql9.x 废弃了 expire_logs_days=1
 
 # 插入慢优化,配置前先备份旧配置,再到数据库查看相应默认值,一点点修改.
 # =1最安全,=2,系统崩溃时会丢失事物,=0裸奔,最快.有事物慎用
@@ -302,6 +298,12 @@ key_buffer_size=1024M
 # innodb_authoextend_increment=256M
 # 自动提交事物,关闭效率更高,如果用到事物建议默认为1
 # autocommit=1
+# lock_wait_timeout 单位: 秒, 默认值: 31536000
+lock_wait_timeout=60
+# innodb_lock_wait_timeout 单位: 秒, 默认值: 50
+innodb_lock_wait_timeout=60
+# max_execution_time 单位: 毫秒, 默认值: 0(不限制)
+max_execution_time=60000
 
 # 主从数据库配置
 # server-id=102

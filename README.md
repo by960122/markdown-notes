@@ -7,13 +7,14 @@
 - [Flink.md](./安装/Flink.md)
 - [Flume.md](./安装/Flume.md)
 - [Gbase.md](./安装/Gbase.md)
+- [Hadoop.md](./安装/Hadoop.md)
 - [Hadoop-HA.md](./安装/Hadoop-HA.md)
 - [Hadoop-SA.md](./安装/Hadoop-HS.md)
-- [Hadoop.md](./安装/Hadoop.md)
 - [HBase.md](./安装/HBase.md)
 - [HBase-SA.md](./安装/HBase-SA.md)
 - [Hive.md](./安装/Hive.md)
 - [Hive-SA.md](./安装/Hive-SA.md)
+- [Kafka.md](./安装/Kafka.md)
 - [Linux.md](./安装/Linux.md)
 - [MongonDB.md](./安装/MongonDB.md)
 - [MySQL.md](./安装/MySQL.md)
@@ -28,6 +29,7 @@
 - [环境变量.md](./安装/环境变量.md)
 
 ## 实战操作
+- [本地AI试炼.md](./安装/本地AI试炼.md)
 - [Docker.md](./实战操作/Docker.md)
 - [Elasticsearch.md](./实战操作/Elasticsearch.md)
 - [Flume.md](./实战操作/Flume.md)
