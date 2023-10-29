@@ -22,7 +22,7 @@
 > Allocation操作发生在故障恢复,副本分配,Rebalancing,节点的新增和删除等场景,master节点的主要职责就是决定分片分配到哪一个节点,并且做分片的迁移来平衡集群
 > Shard allocation filters: 允许执行分片分配之前,前置一些filter操作
 - 例如计划下线一个node,可以设置不允许给该node分配分片
-```json
+```shell
 // PUT _cluster/settings
 {
   "transient" : {

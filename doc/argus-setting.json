@@ -1,0 +1,25 @@
+{
+  "argusConfig": 1,
+  "appVersion": "0.9.2",
+  "exportedAt": "2026-12-26T21:57:08+08:00",
+  "settings": {},
+  "preferences": {
+    "fontSize": 18,
+    "interval": 2000,
+    "migrations": 2,
+    "notice.trayRate": true,
+    "page": "settings",
+    "perfDevice": "cpu",
+    "portable.noticed": true,
+    "sort": {
+      "key": "mem",
+      "desc": true
+    },
+    "star.remind": false,
+    "star.shown": "2026-12-26",
+    "tableSort.services": {
+      "id": "state",
+      "desc": false
+    }
+  }
+}
